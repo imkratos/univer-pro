@@ -1,0 +1,98 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.7'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'checkstyle'
+	id 'com.diffplug.spotless' version '6.25.0'
+}
+
+ext {
+    poiVersion = '5.4.0' // 替换为实际使用的版本号
+}
+
+group = 'com.univer'
+version = '0.0.1-SNAPSHOT'
+description = 'univer import and export'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	compileOnly 'org.projectlombok:lombok'
+//	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation group: 'org.apache.poi', name: 'poi-ooxml', version: "${poiVersion}"
+
+    implementation(group: 'org.apache.poi', name: 'poi', version: "${poiVersion}") {
+        exclude group: 'commons-io', module: 'commons-io'
+    }
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// ==================== Spotless 配置 ====================
+spotless {
+	java {
+		// 使用 Google Java Format 格式化器
+		googleJavaFormat('1.24.0').aosp() // aosp() 使用 4 空格缩进，去掉则使用 Google 默认的 2 空格
+
+		// 自动移除未使用的导入
+		removeUnusedImports()
+
+		// 导入排序
+		importOrder()
+
+		// 去除尾部空格
+		trimTrailingWhitespace()
+
+		// 确保文件以换行符结尾
+		endWithNewline()
+
+		// 目标文件
+		target 'src/**/*.java'
+	}
+
+	// 格式化其他文件类型（可选）
+	format 'misc', {
+		target '*.gradle', '*.md', '.gitignore'
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
+}
+
+// ==================== Checkstyle 配置 ====================
+checkstyle {
+	toolVersion = '10.21.1'
+	configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
+	// 在开发阶段，有警告时不让构建失败，只显示报告
+	ignoreFailures = false
+	// 允许一定数量的警告（可以根据项目情况调整）
+	maxWarnings = 100
+}
+
+// Checkstyle 任务配置
+tasks.withType(Checkstyle) {
+	reports {
+		xml.required = true
+		html.required = true
+		html.outputLocation = file("${buildDir}/reports/checkstyle/${name}.html")
+	}
+}

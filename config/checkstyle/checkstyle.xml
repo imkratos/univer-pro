@@ -1,0 +1,287 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+          "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+          "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+    Google Java Style Checkstyle Configuration
+
+    此配置基于 Google Java Style Guide:
+    https://google.github.io/styleguide/javaguide.html
+
+    与 Google Java Format 完全兼容
+-->
+
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="severity" value="warning"/>
+    <property name="fileExtensions" value="java, properties, xml"/>
+
+    <!-- 排除 build 目录 -->
+    <module name="BeforeExecutionExclusionFileFilter">
+        <property name="fileNamePattern" value="module\-info\.java$"/>
+    </module>
+
+    <!-- 文件必须以换行符结尾 -->
+    <module name="NewlineAtEndOfFile">
+        <property name="lineSeparator" value="lf"/>
+    </module>
+
+    <!-- 文件长度不超过 2000 行 -->
+    <module name="FileLength">
+        <property name="max" value="2000"/>
+    </module>
+
+    <!-- 禁止使用 Tab 字符 -->
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!-- 行长度检查 -->
+    <module name="LineLength">
+        <property name="max" value="120"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
+    </module>
+
+    <module name="TreeWalker">
+        <!-- ========== 命名规范 ========== -->
+
+        <!-- 包名：小写字母和点号 -->
+        <module name="PackageName">
+            <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+        </module>
+
+        <!-- 类名：大驼峰 -->
+        <module name="TypeName">
+            <property name="format" value="^[A-Z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- 方法名：小驼峰 -->
+        <module name="MethodName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- 常量名：大写字母和下划线 -->
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+        </module>
+
+        <!-- 成员变量名：小驼峰 -->
+        <module name="MemberName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- 局部变量名：小驼峰 -->
+        <module name="LocalVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- 参数名：小驼峰 -->
+        <module name="ParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- ========== 导入规范 ========== -->
+
+        <!-- 避免星号导入 -->
+        <module name="AvoidStarImport"/>
+
+        <!-- 禁止冗余导入 -->
+        <module name="RedundantImport"/>
+
+        <!-- 禁止未使用的导入 -->
+        <module name="UnusedImports"/>
+
+        <!-- 导入顺序 -->
+        <module name="ImportOrder">
+            <property name="groups" value="/^java\./,javax,*"/>
+            <property name="ordered" value="true"/>
+            <property name="separated" value="true"/>
+            <property name="option" value="top"/>
+            <property name="sortStaticImportsAlphabetically" value="true"/>
+        </module>
+
+        <!-- ========== 代码块和大括号 ========== -->
+
+        <!-- 左大括号位置 -->
+        <module name="LeftCurly">
+            <property name="option" value="eol"/>
+        </module>
+
+        <!-- 右大括号位置 -->
+        <module name="RightCurly">
+            <property name="option" value="same"/>
+        </module>
+
+        <!-- 需要大括号 -->
+        <module name="NeedBraces">
+            <property name="allowSingleLineStatement" value="false"/>
+        </module>
+
+        <!-- ========== 空白检查 ========== -->
+
+        <!-- 泛型标记后需要空白 -->
+        <module name="GenericWhitespace"/>
+
+        <!-- 方法参数填充 -->
+        <module name="MethodParamPad"/>
+
+        <!-- 无空白after -->
+        <module name="NoWhitespaceAfter">
+            <property name="tokens" value="AT, INC, DEC, UNARY_MINUS, UNARY_PLUS, BNOT, LNOT, DOT, ARRAY_DECLARATOR, INDEX_OP"/>
+        </module>
+
+        <!-- 无空白before -->
+        <module name="NoWhitespaceBefore">
+            <property name="tokens" value="COMMA, SEMI, POST_INC, POST_DEC, ELLIPSIS"/>
+        </module>
+
+        <!-- 操作符换行 -->
+        <module name="OperatorWrap">
+            <property name="option" value="nl"/>
+            <property name="tokens" value="QUESTION, COLON, EQUAL, NOT_EQUAL, DIV, PLUS, MINUS, STAR, MOD, SR, BSR, GE, GT, SL, LE, LT, BXOR, BOR, LOR, BAND, LAND, TYPE_EXTENSION_AND, LITERAL_INSTANCEOF"/>
+        </module>
+
+        <!-- 括号填充 -->
+        <module name="ParenPad"/>
+
+        <!-- 类型转换括号填充 -->
+        <module name="TypecastParenPad"/>
+
+        <!-- 空白around -->
+        <module name="WhitespaceAround">
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+            <property name="allowEmptyTypes" value="true"/>
+            <property name="allowEmptyLoops" value="true"/>
+        </module>
+
+        <!-- ========== 修饰符 ========== -->
+
+        <!-- 修饰符顺序 -->
+        <module name="ModifierOrder"/>
+
+        <!-- 冗余修饰符 -->
+        <module name="RedundantModifier"/>
+
+        <!-- ========== 代码块 ========== -->
+
+        <!-- 避免嵌套块 -->
+        <module name="AvoidNestedBlocks"/>
+
+        <!-- 空块 -->
+        <module name="EmptyBlock">
+            <property name="option" value="text"/>
+        </module>
+
+        <!-- ========== 编码规范 ========== -->
+
+        <!-- 空语句 -->
+        <module name="EmptyStatement"/>
+
+        <!-- equals 和 hashCode -->
+        <module name="EqualsHashCode"/>
+
+        <!-- 隐藏字段 -->
+        <module name="HiddenField">
+            <property name="ignoreConstructorParameter" value="true"/>
+            <property name="ignoreSetter" value="true"/>
+        </module>
+
+        <!-- 非法实例化 -->
+        <module name="IllegalInstantiation"/>
+
+        <!-- 内部赋值 -->
+        <module name="InnerAssignment"/>
+
+        <!-- 魔法数字 -->
+        <module name="MagicNumber">
+            <property name="ignoreHashCodeMethod" value="true"/>
+            <property name="ignoreAnnotation" value="true"/>
+            <property name="ignoreFieldDeclaration" value="true"/>
+        </module>
+
+        <!-- 简化布尔表达式 -->
+        <module name="SimplifyBooleanExpression"/>
+
+        <!-- 简化布尔返回 -->
+        <module name="SimplifyBooleanReturn"/>
+
+        <!-- ========== 类设计 ========== -->
+
+        <!-- final 类 -->
+        <module name="FinalClass"/>
+
+        <!-- 隐藏工具类构造器 -->
+        <module name="HideUtilityClassConstructor"/>
+
+        <!-- 接口只是类型 -->
+        <module name="InterfaceIsType"/>
+
+        <!-- 可见性修饰符 -->
+        <module name="VisibilityModifier">
+            <property name="protectedAllowed" value="true"/>
+        </module>
+
+        <!-- ========== 复杂度 ========== -->
+
+        <!-- 圈复杂度 -->
+        <module name="CyclomaticComplexity">
+            <property name="max" value="15"/>
+        </module>
+
+        <!-- ========== 其他 ========== -->
+
+        <!-- 数组类型风格 -->
+        <module name="ArrayTypeStyle"/>
+
+        <!-- 待办事项注释 -->
+        <module name="TodoComment">
+            <property name="severity" value="info"/>
+            <property name="format" value="(TODO)|(FIXME)"/>
+        </module>
+
+        <!-- 大写 L -->
+        <module name="UpperEll"/>
+
+        <!-- 方法长度 -->
+        <module name="MethodLength">
+            <property name="max" value="150"/>
+        </module>
+
+        <!-- 参数数量 -->
+        <module name="ParameterNumber">
+            <property name="max" value="7"/>
+        </module>
+
+        <!-- ========== 注解 ========== -->
+
+        <!-- 注解位置 -->
+        <module name="AnnotationLocation">
+            <property name="allowSamelineMultipleAnnotations" value="false"/>
+            <property name="allowSamelineSingleParameterlessAnnotation" value="false"/>
+            <property name="allowSamelineParameterizedAnnotation" value="false"/>
+        </module>
+
+        <!-- ========== Javadoc 注释 ========== -->
+
+        <!-- Javadoc 方法 (使用 accessModifiers 替代已废弃的 scope) -->
+        <module name="JavadocMethod">
+            <property name="accessModifiers" value="public"/>
+            <property name="allowMissingParamTags" value="true"/>
+            <property name="allowMissingReturnTag" value="true"/>
+        </module>
+
+        <!-- Javadoc 类型 (使用 accessModifiers 替代已废弃的 scope) -->
+        <module name="JavadocType">
+            <property name="scope" value="public"/>
+        </module>
+
+        <!-- 缺失 Javadoc 方法 (使用 accessModifiers 替代已废弃的 scope) -->
+        <module name="MissingJavadocMethod">
+            <property name="minLineCount" value="2"/>
+            <property name="allowedAnnotations" value="Override, Test"/>
+        </module>
+
+    </module>
+</module>
